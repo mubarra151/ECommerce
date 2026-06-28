@@ -1,0 +1,8 @@
+.product-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2) !important;
+    img { transform: scale(1.05); }
+  }
+}

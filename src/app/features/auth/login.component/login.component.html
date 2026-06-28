@@ -1,0 +1,123 @@
+<!-- src/app/features/auth/login/login.component.html -->
+<div class="min-vh-100 d-flex align-items-center py-5"
+     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <h2 class="fw-bold text-white">
+            <i class="bi bi-bag-heart-fill me-2"></i>Online-Shopping
+          </h2>
+          <p class="text-white-50">Your favourite shopping destination</p>
+        </div>
+
+        <!-- Card -->
+        <div class="card border-0 shadow-lg rounded-4">
+          <div class="card-body p-4 p-md-5">
+
+            <h4 class="fw-bold mb-1">Welcome back</h4>
+            <p class="text-muted small mb-4">Sign in to your account to continue</p>
+
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+              <!-- Email -->
+              <div class="mb-3">
+                <label class="form-label fw-semibold small">Email address</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="bi bi-envelope text-muted"></i>
+                  </span>
+                  <input
+                    type="email"
+                    class="form-control border-start-0 bg-light"
+                    placeholder="you@example.com"
+                    formControlName="email"
+                    [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+                  <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+              </div>
+
+              <!-- Password -->
+              <div class="mb-3">
+                <div class="d-flex justify-content-between">
+                  <label class="form-label fw-semibold small">Password</label>
+                  <a href="#" class="small text-decoration-none" style="color: #667eea;">Forgot password?</a>
+                </div>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="bi bi-lock text-muted"></i>
+                  </span>
+                  <input
+                    [type]="showPassword ? 'text' : 'password'"
+                    class="form-control border-start-0 border-end-0 bg-light"
+                    placeholder="Enter your password"
+                    formControlName="password"
+                    [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+                  <span class="input-group-text bg-light border-start-0" style="cursor:pointer"
+                        (click)="togglePassword()">
+                    <i class="bi" [class.bi-eye]="!showPassword" [class.bi-eye-slash]="showPassword"></i>
+                  </span>
+                  <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                </div>
+              </div>
+
+              <!-- Remember me -->
+              <div class="mb-4 d-flex align-items-center">
+                <input type="checkbox" class="form-check-input me-2" id="remember">
+                <label class="form-check-label small text-muted" for="remember">Remember me</label>
+              </div>
+
+              <!-- Submit -->
+              <button
+                type="submit"
+                class="btn w-100 text-white fw-semibold py-2 rounded-3"
+                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"
+                [disabled]="loginForm.invalid || isLoading">
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                {{ isLoading ? 'Signing in...' : 'Sign in' }}
+              </button>
+
+            </form>
+
+            <!-- Divider -->
+            <div class="d-flex align-items-center my-4">
+              <hr class="flex-grow-1">
+              <span class="px-3 small text-muted">or continue with</span>
+              <hr class="flex-grow-1">
+            </div>
+
+            <!-- Social login -->
+            <div class="row g-2">
+              <div class="col-6">
+                <button class="btn btn-outline-secondary w-100 small">
+                  <i class="bi bi-google me-2"></i>Google
+                </button>
+              </div>
+              <div class="col-6">
+                <button class="btn btn-outline-secondary w-100 small">
+                  <i class="bi bi-facebook me-2"></i>Facebook
+                </button>
+              </div>
+            </div>
+
+            <!-- Register link -->
+            <p class="text-center small text-muted mt-4 mb-0">
+              Don't have an account?
+              <a routerLink="/register" class="fw-semibold text-decoration-none" style="color: #667eea;">
+                Create one free
+              </a>
+            </p>
+
+          </div>
+        </div>
+
+        <p class="text-center text-white-50 small mt-4">
+          &copy; {{ currentYear }} Online-Shopping. All rights reserved.
+        </p>
+
+      </div>
+    </div>
+  </div>
+</div>

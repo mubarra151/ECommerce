@@ -1,0 +1,59 @@
+<nav class="navbar navbar-expand-lg sticky-top shadow-sm" style="background:#fff;">
+  <div class="container">
+
+    <a class="navbar-brand fw-bold fs-4" routerLink="/">
+      <i class="bi bi-bag-heart-fill me-2" style="color:#667eea"></i>
+      <span style="color:#667eea">Shop</span><span class="text-dark">Ease</span>
+    </a>
+
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto ms-4 gap-1">
+        <li class="nav-item">
+          <a class="nav-link fw-medium" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-medium" routerLink="/products" routerLinkActive="active">Products</a>
+        </li>
+      </ul>
+
+      <!-- Search bar -->
+      <div class="d-flex align-items-center gap-3">
+        <div class="input-group" style="width:220px">
+          <input type="text" class="form-control form-control-sm bg-light border-0 rounded-start-pill"
+                 placeholder="Search products...">
+          <button class="btn btn-sm rounded-end-pill" style="background:#667eea;color:#fff">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+
+        <!-- Cart icon -->
+        <a routerLink="/cart" class="btn btn-light position-relative rounded-circle p-2">
+          <i class="bi bi-cart2 fs-5"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill"
+                style="background:#667eea;font-size:10px">3</span>
+        </a>
+
+        <!-- Login button -->
+        <a routerLink="/login" class="btn btn-sm text-white px-3 rounded-pill fw-semibold"
+           style="background: linear-gradient(135deg, #667eea, #764ba2)">
+          <i class="bi bi-person me-1"></i>Login
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
+
+<!-- Footer -->
+<footer class="py-4 mt-5" style="background:#1a1a2e;">
+  <div class="container text-center">
+    <p class="text-white-50 small mb-0">
+      &copy; {{ currentYear }} Online-Shopping. All rights reserved.
+    </p>
+  </div>
+</footer>

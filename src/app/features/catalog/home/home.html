@@ -1,0 +1,111 @@
+<!-- Hero Section -->
+<section class="py-5 text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+  <div class="container py-4">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <span class="badge bg-white mb-3" style="color:#667eea">New Arrivals 2025</span>
+        <h1 class="display-4 fw-bold mb-3">Discover Amazing Products</h1>
+        <p class="lead text-white-50 mb-4">Shop the latest trends with fast delivery and easy returns.</p>
+        <div class="d-flex gap-3">
+          <img loading="eager" decoding="async" ...>  <!-- hero image loads immediately -->
+          <a routerLink="/products"
+             class="btn btn-light fw-semibold px-4 py-2 rounded-pill"
+             style="color:#667eea">
+            Shop Now <i class="bi bi-arrow-right ms-2"></i>
+          </a>
+          <a href="#categories"
+             class="btn btn-outline-light fw-semibold px-4 py-2 rounded-pill">
+            Browse Categories
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center d-none d-lg-block">
+        <i class="bi bi-bag-heart" style="font-size:200px;opacity:0.15"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats bar -->
+<section class="py-3 bg-white shadow-sm">
+  <div class="container">
+    <div class="row text-center g-3">
+      <div class="col-6 col-md-3">
+        <i class="bi bi-truck fs-4" style="color:#667eea"></i>
+        <p class="small fw-semibold mb-0 mt-1">Free Shipping</p>
+        <p class="text-muted" style="font-size:11px">On orders over $50</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <i class="bi bi-arrow-counterclockwise fs-4" style="color:#667eea"></i>
+        <p class="small fw-semibold mb-0 mt-1">Easy Returns</p>
+        <p class="text-muted" style="font-size:11px">30 day return policy</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <i class="bi bi-shield-check fs-4" style="color:#667eea"></i>
+        <p class="small fw-semibold mb-0 mt-1">Secure Payment</p>
+        <p class="text-muted" style="font-size:11px">100% protected</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <i class="bi bi-headset fs-4" style="color:#667eea"></i>
+        <p class="small fw-semibold mb-0 mt-1">24/7 Support</p>
+        <p class="text-muted" style="font-size:11px">Dedicated support</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section id="categories" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-2">Shop by Category</h2>
+    <p class="text-muted text-center mb-4">Find exactly what you're looking for</p>
+    <div class="row g-3">
+      <div class="col-6 col-md-3" *ngFor="let cat of categories">
+        <div class="card border-0 rounded-4 text-center py-4 h-100 shadow-sm"
+             style="cursor:pointer;transition:transform 0.2s"
+             (mouseenter)="cat.hovered=true" (mouseleave)="cat.hovered=false"
+             [style.transform]="cat.hovered ? 'translateY(-5px)' : 'none'"
+             routerLink="/products">
+          <i class="bi mb-2 fs-1" [class]="cat.icon" [style.color]="cat.color"></i>
+          <p class="fw-semibold mb-0">{{ cat.name }}</p>
+          <p class="text-muted small">{{ cat.count }} items</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="fw-bold mb-1">Featured Products</h2>
+        <p class="text-muted small mb-0">Handpicked just for you</p>
+      </div>
+      <a routerLink="/products" class="btn btn-sm rounded-pill px-3"
+         style="background:#667eea;color:#fff">
+        View All <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-3" *ngFor="let product of featuredProducts">
+        <app-product-card [product]="product"></app-product-card>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Banner -->
+<section class="py-5 text-white mx-3 mx-md-5 rounded-4 mb-5"
+         style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+  <div class="container text-center">
+    <h3 class="fw-bold mb-2">Get 20% off your first order</h3>
+    <p class="text-white-50 mb-4">Sign up now and use code FIRST20 at checkout</p>
+    <a routerLink="/register"
+       class="btn btn-light fw-semibold px-4 rounded-pill"
+       style="color:#667eea">
+      Create Account <i class="bi bi-arrow-right ms-2"></i>
+    </a>
+  </div>
+</section>
